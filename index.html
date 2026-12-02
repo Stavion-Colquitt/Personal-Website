@@ -258,40 +258,31 @@
     <div class="projects">
       <article class="project">
         <header class="project__head">
-          <h3 class="project__title">Audio ML Noise Reduction</h3>
+          <h3 class="project__title">MIDI GPT</h3>
           <span class="project__year">2026</span>
         </header>
         <p class="project__desc">
-          Real-time background noise suppression for Teams and Zoom, built from scratch:
-          dataset, model, training, live pipeline. v4 is a 10 ms streaming GRU and the
-          first version to beat the noisy input on every metric (PESQ 1.97 to 2.58 on
-          VoiceBank-DEMAND). ONNX CPU inference.
+          A 17.7M-parameter GPT trained from scratch on 1.24 billion tokens of the Lakh MIDI Dataset, on a single RTX 2060 in about 24 hours. It writes whole multi-instrument arrangements (drums, bass, guitars, keys, strings) as editable MIDI, and a fine-tuned follow-up (LM 3) writes to a short request for tempo, key and instruments.
         </p>
-        <ul class="project__tags"><li>PyTorch</li><li>ONNX</li><li>Real-time DSP</li><li>GRU</li></ul>
-        <a class="project__link" href="https://github.com/Stavion-Colquitt/Audio_ML_Noise_Reduction">
+        <ul class="project__tags"><li>PyTorch</li><li>Transformers</li><li>Generative music</li><li>MIDI</li></ul>
+        <a class="project__link" href="https://github.com/Stavion-Colquitt/MIDI-GPT">
           View repo <span>→</span>
         </a>
-        <a class="project__link" href="https://huggingface.co/Stavion-Colquitt/Call_Denoiser_V4">
+        <a class="project__link" href="https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM2">
           🤗 Model on Hugging Face <span>→</span>
         </a>
       </article>
       <article class="project">
         <header class="project__head">
-          <h3 class="project__title">DAW Vocal Denoiser</h3>
+          <h3 class="project__title">Spectrogram Reader</h3>
           <span class="project__year">2026</span>
         </header>
         <p class="project__desc">
-          Real-time vocal denoiser for tracking in a DAW: 48 kHz, 10 ms latency.
-          Trained on my own vocal takes, VocalSet and DNS speech against room tone,
-          hiss, hum and headphone bleed, and built to leave clean takes alone.
-          PESQ 2.37 to 3.05 on held-out singing.
+          An interactive STFT explorer built to show what audio processing actually does. Put the analysis window on a slider with a live time and frequency resolution readout, then compare two files on one shared scale with a signed difference view to see exactly what a plugin, filter or bounce changed. Exports features as .npy.
         </p>
-        <ul class="project__tags"><li>PyTorch</li><li>ONNX</li><li>Low latency</li><li>Music production</li></ul>
-        <a class="project__link" href="https://github.com/Stavion-Colquitt/Daw-Vocal-Denoiser">
+        <ul class="project__tags"><li>Python</li><li>Streamlit</li><li>librosa</li><li>DSP</li></ul>
+        <a class="project__link" href="https://github.com/Stavion-Colquitt/spectrogram_reader">
           View repo <span>→</span>
-        </a>
-        <a class="project__link" href="https://huggingface.co/Stavion-Colquitt/DAW_Vocal_Denoiser">
-          🤗 Model on Hugging Face <span>→</span>
         </a>
       </article>
       <article class="project">
