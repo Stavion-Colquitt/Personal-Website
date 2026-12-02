@@ -44,16 +44,16 @@
     border: 2px dashed var(--gold);
     border-radius: 14px;
     background: rgba(251, 191, 36, 0.06);
-    padding: clamp(1.5rem, 5vw, 2.75rem) 1.25rem;
+    padding: 1rem 1.25rem;
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
   }
   .wip__badge {
     display: block;
     width: 100%;
-    max-width: 30rem;
+    max-width: 11rem;
     height: auto;
-    margin: 0 auto 0.75rem;
+    margin: 0 auto 0.5rem;
   }
   .wip__sub {
     font-family: var(--font-mono);
@@ -62,6 +62,87 @@
     letter-spacing: 0.18em;
     color: var(--ink-faint);
   }
+
+  /* Research — sub-sections and the version table */
+  .research-sub { margin: 2.5rem 0 1.25rem; }
+  .research-sub:first-of-type { margin-top: 0.5rem; }
+  .research-sub__title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .research-sub__note {
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+  }
+  .research-sub--nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .rcarousel__nav { display: flex; align-items: center; gap: 0.6rem; }
+  .rcarousel__count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    min-width: 3.2rem;
+    text-align: center;
+  }
+  .rcarousel__btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 200ms var(--ease), border-color 200ms var(--ease), background 200ms var(--ease);
+  }
+  .rcarousel__btn:hover:not(:disabled) { color: var(--violet); border-color: var(--violet); background: rgba(167, 139, 250, 0.10); }
+  .rcarousel__btn:focus-visible, .rcarousel__track:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+  .rcarousel__btn:disabled { opacity: 0.3; cursor: default; }
+  .rcarousel__track {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 0.4rem 0;
+    margin: -0.4rem 0;
+  }
+  .rcarousel__track::-webkit-scrollbar { display: none; }
+  .rcarousel__track > .project { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+  @media (prefers-reduced-motion: reduce) { .rcarousel__track { scroll-behavior: auto; } }
+  .research-table-wrap { overflow-x: auto; margin: 0 0 0.6rem; }
+  .research-table {
+    width: 100%;
+    min-width: 30rem;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+  .research-table th, .research-table td {
+    text-align: left;
+    padding: 0.5rem 0.7rem 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  .research-table th { color: var(--ink-faint); font-weight: 500; }
+  .research-table td { color: var(--ink-soft); }
+  .research-table .num { text-align: right; padding-right: 0.7rem; font-variant-numeric: tabular-nums; }
+  .research-table tr.is-base td { color: var(--ink-faint); }
+  .research-caption { color: var(--ink-faint); font-size: 0.8rem; line-height: 1.5; margin-bottom: 1.2rem; }
 </style>
 
 <!-- Structured Data: Person -->
@@ -151,7 +232,7 @@
       <a href="#study">Study</a>
       <a href="#socials">Socials</a>
       <a href="#connect">Connect</a>
-      <a class="hero__nav__page" href="credentials.html">Go to Credentials Page <span aria-hidden="true">→</span></a>
+      <a class="hero__nav__page" href="resume.html">Go to Resume Page <span aria-hidden="true">→</span></a>
       <a class="hero__nav__page" href="about.html">Go to About Page <span aria-hidden="true">→</span></a>
     </nav>
   </header>
@@ -283,6 +364,147 @@
     <div class="section__head">
       <span class="section__num">03</span>
       <h2 class="section__title">Research</h2>
+    </div>
+
+    <!-- Independent research (not peer reviewed) -->
+    <div class="research-sub research-sub--nav">
+      <div>
+        <h3 class="research-sub__title">Independent Research</h3>
+        <p class="research-sub__note">Personal research. Not peer reviewed.</p>
+      </div>
+      <div class="rcarousel__nav" role="group" aria-label="Switch between independent research projects">
+        <button class="rcarousel__btn" id="indep-prev" type="button" aria-label="Previous project">&larr;</button>
+        <span class="rcarousel__count" id="indep-count" aria-live="polite">1 / 2</span>
+        <button class="rcarousel__btn" id="indep-next" type="button" aria-label="Next project">&rarr;</button>
+      </div>
+    </div>
+    <div class="rcarousel__track" id="indep-track" tabindex="0" aria-label="Independent research projects">
+      <article class="project">
+        <header class="project__head">
+          <h3 class="project__title">DAW Vocal Denoiser: version study</h3>
+          <span class="project__year">2026</span>
+        </header>
+        <p class="project__desc">
+          The experiments behind the denoiser in Work. Each version changes one
+          variable, and all four are scored on the same held-out clips: 180 noisy
+          and 20 clean, from a held-out song and held-out VocalSet singers, with a
+          fixed seed.
+        </p>
+        <div class="research-table-wrap">
+          <table class="research-table">
+            <thead>
+              <tr><th>Version</th><th>Change</th><th class="num">Latency</th><th class="num">SI-SDR dB</th><th class="num">PESQ-WB</th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-base"><td>Noisy input</td><td>none</td><td class="num">&ndash;</td><td class="num">19.04</td><td class="num">2.37</td></tr>
+              <tr><td>v1</td><td>baseline, GRU 256</td><td class="num">10 ms</td><td class="num">22.95</td><td class="num">3.05</td></tr>
+              <tr><td>v1c</td><td>~4x more of my own singing</td><td class="num">10 ms</td><td class="num">23.27</td><td class="num">3.03</td></tr>
+              <tr><td>v1b</td><td>GRU 384, 2x parameters</td><td class="num">10 ms</td><td class="num">23.46</td><td class="num">3.10</td></tr>
+              <tr><td>v1d</td><td>5 ms lookahead</td><td class="num">15 ms</td><td class="num">23.43</td><td class="num">3.11</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="research-caption">
+          Higher is better for both metrics. A bigger model (v1b) and a 5 ms
+          lookahead (v1d) land at the same accuracy, and the lookahead does it at
+          half the CPU. One training run per version so far; seed variance, a
+          lookahead curve and a diminishing-returns study are next.
+        </p>
+        <ul class="project__tags"><li>PyTorch</li><li>Ablations</li><li>Real-time</li><li>Held-out evaluation</li></ul>
+        <a class="project__link" href="https://github.com/Stavion-Colquitt/Daw-Vocal-Denoiser">
+          Code, all versions <span>→</span>
+        </a>
+        <a class="project__link" href="https://huggingface.co/spaces/Stavion-Colquitt/Realtime_Denoisers">
+          🤗 Live A/B demo <span>→</span>
+        </a>
+        <a class="project__link" href="https://github.com/users/Stavion-Colquitt/projects/2">
+          Project board <span>→</span>
+        </a>
+      </article>
+
+      <article class="project">
+        <header class="project__head">
+          <h3 class="project__title">Speech Noise Reducer: v1 to v4</h3>
+          <span class="project__year">2026</span>
+        </header>
+        <p class="project__desc">
+          Background noise suppression for calls, rebuilt four times. Every version
+          is scored on the VoiceBank-DEMAND test set (824 files, 16 kHz), so the
+          table shows where each change paid off and where it didn't.
+        </p>
+        <div class="research-table-wrap">
+          <table class="research-table">
+            <thead>
+              <tr><th>Version</th><th>Change</th><th class="num">Latency</th><th class="num">PESQ-WB</th><th class="num">STOI</th><th class="num">SI-SDR dB</th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-base"><td>Noisy input</td><td>none</td><td class="num">&ndash;</td><td class="num">1.97</td><td class="num">0.921</td><td class="num">8.45</td></tr>
+              <tr><td>v1</td><td>U-Net, loss on log spectrograms</td><td class="num">~220 ms</td><td class="num">1.58</td><td class="num">0.798</td><td class="num">3.42</td></tr>
+              <tr><td>v2</td><td>loss on the waveform, linear mask</td><td class="num">~220 ms</td><td class="num">1.65</td><td class="num">0.869</td><td class="num">13.36</td></tr>
+              <tr><td>v3</td><td>complex mask (phase)</td><td class="num">~220 ms</td><td class="num">1.70</td><td class="num">0.874</td><td class="num">13.17</td></tr>
+              <tr><td>v4</td><td>streaming GRU, perceptual loss</td><td class="num">10 ms</td><td class="num">2.58</td><td class="num">0.930</td><td class="num">17.21</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="research-caption">
+          Higher is better. v1 landed below the noisy input because of a bug in
+          the training loss; fixing it in v2 turned a 5 dB loss into a gain. v3's
+          phase modelling didn't improve SI-SDR, so I logged it as a negative result
+          (shown in its better noisy-phase mode). v4 is the first version to beat the
+          noisy input on every metric, at about 3% of one CPU core.
+        </p>
+        <ul class="project__tags"><li>PyTorch</li><li>ONNX</li><li>Streaming GRU</li><li>VoiceBank-DEMAND</li></ul>
+        <a class="project__link" href="https://github.com/Stavion-Colquitt/Audio_ML_Noise_Reduction">
+          Code, all versions <span>→</span>
+        </a>
+        <a class="project__link" href="https://huggingface.co/Stavion-Colquitt/Call_Denoiser_V4">
+          🤗 Model on Hugging Face <span>→</span>
+        </a>
+        <a class="project__link" href="https://huggingface.co/spaces/Stavion-Colquitt/Realtime_Denoisers">
+          🤗 Live A/B demo <span>→</span>
+        </a>
+      </article>
+    </div>
+
+    <script>
+      (function () {
+        var track = document.getElementById('indep-track');
+        if (!track) return;
+        var slides = Array.prototype.slice.call(track.children);
+        var prev = document.getElementById('indep-prev');
+        var next = document.getElementById('indep-next');
+        var count = document.getElementById('indep-count');
+        function step() {
+          var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+          return slides[0].getBoundingClientRect().width + gap;
+        }
+        function current() { return Math.round(track.scrollLeft / step()); }
+        function update() {
+          var i = current();
+          count.textContent = (i + 1) + ' / ' + slides.length;
+          prev.disabled = i <= 0;
+          next.disabled = i >= slides.length - 1;
+        }
+        function go(delta) {
+          var i = Math.max(0, Math.min(slides.length - 1, current() + delta));
+          track.scrollTo({ left: i * step(), behavior: 'smooth' });
+        }
+        prev.addEventListener('click', function () { go(-1); });
+        next.addEventListener('click', function () { go(1); });
+        track.addEventListener('scroll', update, { passive: true });
+        track.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+        });
+        window.addEventListener('resize', update);
+        update();
+      })();
+    </script>
+
+    <!-- Publications (peer reviewed) -->
+    <div class="research-sub">
+      <h3 class="research-sub__title">Publications</h3>
+      <p class="research-sub__note">Peer-reviewed research papers</p>
     </div>
 
     <div class="wip">

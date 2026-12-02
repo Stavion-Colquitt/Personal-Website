@@ -1,5 +1,5 @@
 /* status.js — single source of truth for the status-bar ticker.
-   Change STATUS_TEXT below and every page (index, about, credentials)
+   Change STATUS_TEXT below and every page (index, about, resume)
    updates at once. The live dot and the location text stay in the HTML
    so there is still a sensible bar if JavaScript is disabled. */
 (function () {
