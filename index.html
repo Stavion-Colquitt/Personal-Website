@@ -265,6 +265,9 @@
           A 17.7M-parameter GPT trained from scratch on 1.24 billion tokens of the Lakh MIDI Dataset, on a single RTX 2060 in about 24 hours. It writes whole multi-instrument arrangements (drums, bass, guitars, keys, strings) as editable MIDI, and a fine-tuned follow-up (LM 3) writes to a short request for tempo, key and instruments.
         </p>
         <ul class="project__tags"><li>PyTorch</li><li>Transformers</li><li>Generative music</li><li>MIDI</li></ul>
+        <a class="project__link" id="midi-try" href="https://huggingface.co/spaces/Stavion-Colquitt/MIDI-GPT">
+          🎹 Try it live <span>→</span>
+        </a>
         <a class="project__link" href="https://github.com/Stavion-Colquitt/MIDI-GPT">
           View repo <span>→</span>
         </a>
@@ -318,6 +321,38 @@
         </a>
       </article>
     </div>
+
+    <div class="demo" id="midi-demo" hidden>
+      <div class="demo__bar">
+        <span class="demo__title">MIDI GPT &middot; runs entirely in your browser</span>
+        <span class="demo__actions">
+          <a href="https://huggingface.co/spaces/Stavion-Colquitt/MIDI-GPT">Open full page &#8599;</a>
+          <button type="button" id="midi-close">Close</button>
+        </span>
+      </div>
+      <iframe id="midi-frame" title="MIDI GPT demo" data-src="https://stavion-colquitt-midi-gpt.static.hf.space/" allow="autoplay"></iframe>
+      <p class="demo__note">The model (about 85 MB) downloads when you first press Generate. Nothing is sent to a server.</p>
+    </div>
+    <script>
+      (function () {
+        var link = document.getElementById('midi-try');
+        var panel = document.getElementById('midi-demo');
+        var frame = document.getElementById('midi-frame');
+        var close = document.getElementById('midi-close');
+        if (!link || !panel || !frame) return;
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+          panel.hidden = false;
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        close.addEventListener('click', function () {
+          frame.removeAttribute('src'); /* stops any audio */
+          panel.hidden = true;
+          link.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      })();
+    </script>
   </section>
 
   <!-- 02 MUSIC -->
