@@ -262,16 +262,16 @@
           <span class="project__year">2026</span>
         </header>
         <p class="project__desc">
-          A 17.7M-parameter GPT trained from scratch on 1.24 billion tokens of the Lakh MIDI Dataset, on a single RTX 2060 in about 24 hours. It writes whole multi-instrument arrangements (drums, bass, guitars, keys, strings) as editable MIDI, and a fine-tuned follow-up (LM 3) writes to a short request for tempo, key and instruments.
+          A 43M-parameter GPT trained from scratch on about 3 billion tokens of MIDI (the Lakh and GigaMIDI datasets, roughly 400,000 songs), on consumer GPUs. It writes multi-instrument arrangements (drums, bass, guitars, keys, strings) as editable MIDI to a request for tempo, key, instruments and note density. In a 60-request test it hit the exact key 64% of the time, up from 37% for my previous 18M model, which I built and published first (LM 2, LM 3).
         </p>
         <ul class="project__tags"><li>PyTorch</li><li>Transformers</li><li>Generative music</li><li>MIDI</li></ul>
         <a class="project__link" id="midi-try" href="https://huggingface.co/spaces/Stavion-Colquitt/MIDI-GPT">
           🎹 Try it live <span>→</span>
         </a>
-        <a class="project__link" href="https://github.com/Stavion-Colquitt/MIDI-GPT">
+        <a class="project__link" href="https://github.com/Stavion-Colquitt/MIDI-GPT-LM4">
           View repo <span>→</span>
         </a>
-        <a class="project__link" href="https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM2">
+        <a class="project__link" href="https://huggingface.co/Stavion-Colquitt/MIDI-GPT-LM4">
           🤗 Model on Hugging Face <span>→</span>
         </a>
       </article>
