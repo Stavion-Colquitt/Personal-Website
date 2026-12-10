@@ -277,15 +277,21 @@
       </article>
       <article class="project">
         <header class="project__head">
-          <h3 class="project__title">Spectrogram Reader</h3>
+          <h3 class="project__title">Piper TTS, from scratch</h3>
           <span class="project__year">2026</span>
         </header>
         <p class="project__desc">
-          An interactive STFT explorer built to show what audio processing actually does. Put the analysis window on a slider with a live time and frequency resolution readout, then compare two files on one shared scale with a signed difference view to see exactly what a plugin, filter or bounce changed. Exports features as .npy.
+          A text-to-speech voice (VITS, 63 MB) trained from scratch on about 8 hours of LJSpeech and exported to ONNX. Type a sentence and it reads it back, entirely in your browser: the model runs in WebAssembly and nothing you type is sent anywhere. It scores 4.38 on a UTMOS quality proxy and runs at about a fifth of real time on one CPU core.
         </p>
-        <ul class="project__tags"><li>Python</li><li>Streamlit</li><li>librosa</li><li>DSP</li></ul>
-        <a class="project__link" href="https://github.com/Stavion-Colquitt/spectrogram_reader">
+        <ul class="project__tags"><li>PyTorch</li><li>VITS</li><li>ONNX</li><li>Speech</li></ul>
+        <a class="project__link js-demo" data-demo="piper-demo" href="https://huggingface.co/spaces/Stavion-Colquitt/Piper-LJSpeech-Demo">
+          🗣️ Try it live <span>→</span>
+        </a>
+        <a class="project__link" href="https://github.com/Stavion-Colquitt/tts-from-scratch">
           View repo <span>→</span>
+        </a>
+        <a class="project__link" href="https://huggingface.co/Stavion-Colquitt/piper-ljspeech-from-scratch">
+          🤗 Model on Hugging Face <span>→</span>
         </a>
       </article>
       <article class="project">
@@ -350,6 +356,41 @@
           frame.removeAttribute('src'); /* stops any audio */
           panel.hidden = true;
           link.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      })();
+    </script>
+
+    <div class="demo demo--short" id="piper-demo" hidden>
+      <div class="demo__bar">
+        <span class="demo__title">Piper TTS &middot; runs entirely in your browser</span>
+        <span class="demo__actions">
+          <a href="https://huggingface.co/spaces/Stavion-Colquitt/Piper-LJSpeech-Demo">Open full page &#8599;</a>
+          <button type="button" class="js-demo-close">Close</button>
+        </span>
+      </div>
+      <iframe title="Piper TTS demo" data-src="https://stavion-colquitt-piper-ljspeech-demo.static.hf.space/" allow="autoplay"></iframe>
+      <p class="demo__note">The voice (about 63 MB) downloads on first load. Nothing you type is sent to a server.</p>
+    </div>
+    <script>
+      (function () {
+        var links = document.querySelectorAll('a.js-demo');
+        Array.prototype.forEach.call(links, function (link) {
+          if (link.getAttribute('data-demo') === 'denoise-demo') return;
+          var panel = document.getElementById(link.getAttribute('data-demo'));
+          if (!panel) return;
+          var frame = panel.querySelector('iframe');
+          var close = panel.querySelector('.js-demo-close');
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+            panel.hidden = false;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          close.addEventListener('click', function () {
+            frame.removeAttribute('src'); /* stops any audio */
+            panel.hidden = true;
+            link.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
         });
       })();
     </script>
@@ -439,8 +480,8 @@
         <a class="project__link" href="https://github.com/Stavion-Colquitt/Daw-Vocal-Denoiser">
           Code, all versions <span>→</span>
         </a>
-        <a class="project__link" href="https://huggingface.co/spaces/Stavion-Colquitt/Realtime_Denoisers">
-          🤗 Live A/B demo <span>→</span>
+        <a class="project__link js-demo" data-demo="denoise-demo" href="https://huggingface.co/spaces/Stavion-Colquitt/Realtime_Denoisers">
+          🎧 Listen live (A/B demo) <span>→</span>
         </a>
         <a class="project__link" href="https://github.com/users/Stavion-Colquitt/projects/2">
           Project board <span>→</span>
@@ -485,8 +526,8 @@
         <a class="project__link" href="https://huggingface.co/Stavion-Colquitt/Call_Denoiser_V4">
           🤗 Model on Hugging Face <span>→</span>
         </a>
-        <a class="project__link" href="https://huggingface.co/spaces/Stavion-Colquitt/Realtime_Denoisers">
-          🤗 Live A/B demo <span>→</span>
+        <a class="project__link js-demo" data-demo="denoise-demo" href="https://huggingface.co/spaces/Stavion-Colquitt/Realtime_Denoisers">
+          🎧 Listen live (A/B demo) <span>→</span>
         </a>
       </article>
     </div>
@@ -523,6 +564,40 @@
         });
         window.addEventListener('resize', update);
         update();
+      })();
+    </script>
+
+    <div class="demo" id="denoise-demo" hidden>
+      <div class="demo__bar">
+        <span class="demo__title">Real-time denoisers &middot; A/B listening, runs in your browser</span>
+        <span class="demo__actions">
+          <a href="https://huggingface.co/spaces/Stavion-Colquitt/Realtime_Denoisers">Open full page &#8599;</a>
+          <button type="button" class="js-demo-close">Close</button>
+        </span>
+      </div>
+      <iframe title="Real-time denoisers demo" data-src="https://stavion-colquitt-realtime-denoisers.static.hf.space/" allow="autoplay"></iframe>
+      <p class="demo__note">The models run locally in your browser. Nothing is uploaded.</p>
+    </div>
+    <script>
+      (function () {
+        var link = document.querySelector('a.js-demo[data-demo="denoise-demo"]');
+        var panel = document.getElementById('denoise-demo');
+        if (!panel) return;
+        var frame = panel.querySelector('iframe');
+        var close = panel.querySelector('.js-demo-close');
+        Array.prototype.forEach.call(document.querySelectorAll('a.js-demo[data-demo="denoise-demo"]'), function (l) {
+          l.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+            panel.hidden = false;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+        close.addEventListener('click', function () {
+          frame.removeAttribute('src');
+          panel.hidden = true;
+          if (link) link.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
       })();
     </script>
 
