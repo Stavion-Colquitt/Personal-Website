@@ -277,18 +277,21 @@
       </article>
       <article class="project">
         <header class="project__head">
-          <h3 class="project__title">Piper TTS, from scratch</h3>
+          <h3 class="project__title">Speech TTS + STT, from scratch</h3>
           <span class="project__year">2026</span>
         </header>
         <p class="project__desc">
-          A text-to-speech voice (VITS, 63 MB) trained from scratch on about 8 hours of LJSpeech and exported to ONNX. Type a sentence and it reads it back, entirely in your browser: the model runs in WebAssembly and nothing you type is sent anywhere. It scores 4.38 on a UTMOS quality proxy and runs at about a fifth of real time on one CPU core.
+          Two speech models trained from scratch on one gaming PC, running entirely in your browser (WebAssembly, nothing leaves your device). A text-to-speech voice (VITS, 63 MB, about 8 hours of LJSpeech, 4.38 on a UTMOS quality proxy) reads what you type. A speech recognizer (Conformer-CTC, 23M parameters, 100 hours of LibriSpeech, 12.9% word error rate on test-clean) transcribes what you say, and an echo mode chains the two: speak, and the voice says it back.
         </p>
-        <ul class="project__tags"><li>PyTorch</li><li>VITS</li><li>ONNX</li><li>Speech</li></ul>
+        <ul class="project__tags"><li>PyTorch</li><li>VITS</li><li>Conformer</li><li>ONNX</li><li>Speech</li></ul>
         <a class="project__link js-demo" data-demo="piper-demo" href="https://huggingface.co/spaces/Stavion-Colquitt/Piper-LJSpeech-Demo">
           🗣️ Try it live <span>→</span>
         </a>
         <a class="project__link" href="https://github.com/Stavion-Colquitt/tts-from-scratch">
-          View repo <span>→</span>
+          TTS repo <span>→</span>
+        </a>
+        <a class="project__link" href="https://github.com/Stavion-Colquitt/stt-from-scratch">
+          STT repo <span>→</span>
         </a>
         <a class="project__link" href="https://huggingface.co/Stavion-Colquitt/piper-ljspeech-from-scratch">
           🤗 Model on Hugging Face <span>→</span>
@@ -362,14 +365,14 @@
 
     <div class="demo demo--short" id="piper-demo" hidden>
       <div class="demo__bar">
-        <span class="demo__title">Piper TTS &middot; runs entirely in your browser</span>
+        <span class="demo__title">Speech demo (TTS, STT, echo) &middot; runs entirely in your browser</span>
         <span class="demo__actions">
           <a href="https://huggingface.co/spaces/Stavion-Colquitt/Piper-LJSpeech-Demo">Open full page &#8599;</a>
           <button type="button" class="js-demo-close">Close</button>
         </span>
       </div>
-      <iframe title="Piper TTS demo" data-src="https://stavion-colquitt-piper-ljspeech-demo.static.hf.space/" allow="autoplay"></iframe>
-      <p class="demo__note">The voice (about 63 MB) downloads on first load. Nothing you type is sent to a server.</p>
+      <iframe title="Speech demo: TTS, STT and echo" data-src="https://stavion-colquitt-piper-ljspeech-demo.static.hf.space/" allow="autoplay; microphone"></iframe>
+      <p class="demo__note">The voice (about 63 MB) downloads on first load; the recognizer (about 49 MB) downloads when you open the Speech &rarr; Text or Echo tab. Typed text and recordings stay on your device. The microphone is only used when you press Record.</p>
     </div>
     <script>
       (function () {
